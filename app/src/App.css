@@ -679,7 +679,6 @@ button.expression-zh { margin: 0 0 12px; }
 .settings-goal-list strong, .settings-goal-list small { display: block; }
 .settings-goal-list strong { font-size: 12px; }
 .settings-goal-list small { color: var(--ink-500); font-size: 10px; }
-.settings-admin-row { display: flex; gap: 8px; margin-top: 18px; }
 
 @media (max-width: 1180px) {
   .main-content { padding-inline: 28px; }
@@ -852,7 +851,6 @@ button.expression-zh { margin: 0 0 12px; }
   .admin-security { grid-column: 1; }
   .recovery-code-wrap { flex-wrap: wrap; }
   .admin-verify > div { align-items: stretch; flex-direction: column; }
-  .settings-admin-row { flex-direction: column; }
 }
 
 /* Personal profile */
@@ -1304,7 +1302,6 @@ select option { background: var(--paper-50); color: var(--ink-950); }
 /* Cloud accounts and owner console */
 .auth-secondary-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
 .auth-secondary-actions .text-button { display: flex; align-items: center; gap: 5px; }
-.auth-admin-entry { position: absolute; right: 24px; bottom: 18px; display: flex; align-items: center; gap: 5px; color: var(--ink-500); font-size: 11px; }
 .service-state { display: flex; min-height: 100dvh; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: var(--paper-100); padding: 30px; color: var(--ink-950); text-align: center; }
 .service-state > svg { color: var(--coral-500); }
 .service-state h1 { margin: 0; font-size: clamp(25px, 4vw, 38px); }
@@ -1377,7 +1374,6 @@ select option { background: var(--paper-50); color: var(--ink-950); }
 
 @media (max-width: 700px) {
   .auth-secondary-actions { align-items: flex-start; flex-direction: column; }
-  .auth-admin-entry { position: static; margin: 30px auto 0; }
   .cloud-sync-state span { display: none; }
   .sync-error-banner { align-items: flex-start; flex-wrap: wrap; }
   .admin-main { padding: 22px 16px; }
@@ -1428,6 +1424,8 @@ select option { background: var(--paper-50); color: var(--ink-950); }
 .support-form-message.success { display: flex; align-items: center; gap: 5px; color: var(--teal-600); }
 .support-submit { width: 100%; min-height: 37px; margin-top: 10px; padding: 8px 11px; font-size: 11px; }
 .support-placeholder { margin: 0 11px 11px 39px; border: 1px dashed var(--paper-200); border-radius: 8px; background: var(--paper-100); padding: 18px 12px; color: var(--ink-500); font-size: 11px; text-align: center; }
+.support-treehole-link { display: grid; gap: 10px; justify-items: center; }
+.support-treehole-link p { margin: 0; line-height: 1.6; }
 .support-panel-footer { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--paper-200); padding: 12px 18px; color: var(--ink-500); font-size: 10px; }
 
 .admin-section-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }

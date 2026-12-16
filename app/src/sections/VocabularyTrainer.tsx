@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react'
+import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { ArrowLeft, ArrowRight, Brain, Check, GraduationCap, ListFilter, MapPinned, Music2, Plane, RotateCcw, Search, Shuffle } from 'lucide-react'
 import { vocabularyData } from '@/data/all'
 import { englishText } from '@/data/english'
@@ -33,6 +33,7 @@ export default function VocabularyTrainer({ goal, progress, setProgress }: Props
   const [query, setQuery] = useState('')
   const [index, setIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
+  const workspaceRef = useRef<HTMLElement>(null)
   const filtered = useMemo(() => vocabularyData.filter((item) => {
     const rating = progress.vocabRatings[item.ko]
     const directoryMatch = directory === '场景' ? sceneCategories.includes(item.category) : item.category === directory
@@ -73,6 +74,12 @@ export default function VocabularyTrainer({ goal, progress, setProgress }: Props
     setIndex((value) => filtered.length > 1 ? (value + 1) % filtered.length : 0)
   }
   const directoryCount = (id: Directory) => vocabularyData.filter((item) => id === '场景' ? sceneCategories.includes(item.category) : item.category === id).length
+  const selectWord = (itemIndex: number) => {
+    setIndex(itemIndex)
+    setFlipped(false)
+    // 手机端词表与闪卡上下排布，点选后跳到闪卡区
+    if (window.matchMedia('(max-width: 960px)').matches) workspaceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
     <div>
@@ -83,8 +90,8 @@ export default function VocabularyTrainer({ goal, progress, setProgress }: Props
         <div className="vocab-toolbar"><label className="search-field"><Search size={17} /><input value={query} onChange={(event) => { setQuery(event.target.value); resetView() }} placeholder="搜索韩文、中文或罗马音" aria-label="搜索单词" /></label><label className="select-field"><ListFilter size={16} /><select value={status} onChange={(event) => { setStatus(event.target.value); resetView() }} aria-label="学习状态">{statuses.map((item) => <option key={item}>{item}</option>)}</select></label></div>
         {directory === '场景' && <div className="filter-bar" role="tablist" aria-label="单词场景">{['全部', ...sceneCategories].map((item) => <button role="tab" aria-selected={category === item} className={category === item ? 'filter-chip active' : 'filter-chip'} onClick={() => { setCategory(item); resetView() }} key={item}>{item}</button>)}</div>}
         {current ? <div className="vocab-layout">
-          <section className="word-list-panel"><div className="panel-heading"><div><span className="section-index">当前词组</span><h2>{directory}{directory === 'K-pop' ? ' · 应援' : category !== '全部' ? ` · ${category}` : ''}</h2></div><span>{filtered.length} 词</span></div><div className="word-list">{filtered.map((item, itemIndex) => <button key={item.ko} className={currentIndex === itemIndex ? 'word-row active' : 'word-row'} onClick={() => { setIndex(itemIndex); setFlipped(false) }}><span className={`word-status ${progress.vocabRatings[item.ko] ?? 'new'}`} /><strong lang="ko">{item.ko}</strong><small>{item.category}</small></button>)}</div></section>
-          <section className="flashcard-workspace vocab-workspace">
+          <section className="word-list-panel"><div className="panel-heading"><div><span className="section-index">当前词组</span><h2>{directory}{directory === 'K-pop' ? ' · 应援' : category !== '全部' ? ` · ${category}` : ''}</h2></div><span>{filtered.length} 词</span></div><div className="word-list">{filtered.map((item, itemIndex) => <button key={item.ko} className={currentIndex === itemIndex ? 'word-row active' : 'word-row'} onClick={() => selectWord(itemIndex)}><span className={`word-status ${progress.vocabRatings[item.ko] ?? 'new'}`} /><strong lang="ko">{item.ko}</strong><small>{item.category}</small></button>)}</div></section>
+          <section className="flashcard-workspace vocab-workspace" ref={workspaceRef}>
             <div className="flashcard-meta"><span>{directory} · {currentIndex + 1}/{filtered.length}</span><button className="text-button random-word-button" onClick={jumpRandom}><Shuffle size={15} />随机跳转</button></div>
             <div className={flipped ? 'word-card flipped' : 'word-card'} onClick={() => setFlipped((value) => !value)} role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); setFlipped((value) => !value) } }}>
               {!flipped ? <div className="word-front"><span className="card-group">看韩文，回忆意思</span><strong lang="ko">{current.ko}</strong><span>{current.roman}</span><p>点击翻面核对；译文默认隐藏</p></div> : <div className="word-back"><span className="card-group">{current.category}</span><Translation zh={current.zh} en={englishText(current.ko)} className="word-meaning-translation" /><div className="word-pronunciation"><strong lang="ko">{current.ko}</strong><SpeakButton text={current.ko} compact /></div><div className="word-example"><span>例句</span><strong lang="ko">{current.example}</strong><Translation zh={current.exampleZh} en={englishText(current.example)} /><SpeakButton text={current.example} /></div></div>}

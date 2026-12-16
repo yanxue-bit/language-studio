@@ -188,7 +188,6 @@ export default function AuthGate({ onAuthenticated, theme, onThemeToggle }: Prop
             <button className="primary-button full-button" disabled={busy} type="submit">{busy ? '正在更新…' : '保存新密码'}<ArrowRight size={17} /></button>
           </form>
         )}
-        <button className="text-button auth-admin-entry" onClick={() => { window.location.hash = 'admin' }}><ShieldCheck size={14} />管理员入口</button>
       </section>
     </main>
   )

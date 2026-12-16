@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AudioLines, BookOpenText, Brain, Check, ChevronDown, Clapperboard, Clock3, Cloud, CloudOff, Eye, EyeOff, FolderDown, Keyboard, Languages, LogOut, Map, MapPinned, Menu, MessagesSquare, PackageOpen, RotateCcw, Settings2, Shapes, ShieldCheck, Sparkles, X } from 'lucide-react'
+import { AudioLines, BookOpenText, Brain, Check, ChevronDown, Clapperboard, Clock3, Cloud, CloudOff, Eye, EyeOff, FolderDown, Keyboard, Languages, LogOut, Map, MapPinned, Menu, MessagesSquare, PackageOpen, RotateCcw, Settings2, Shapes, Sparkles, X } from 'lucide-react'
 import './App.css'
 import HomeNetwork from '@/sections/HomeNetwork'
 import AuthGate from '@/sections/AuthGate'
@@ -396,7 +396,6 @@ export default function App() {
           <div className="dialog-heading"><div><span className="section-index">个性化</span><h2 id="settings-title">学习设置</h2></div><button className="icon-button" onClick={() => { setSettingsOpen(false); setResetConfirm(false) }} aria-label="关闭设置"><X size={20} /></button></div>
           <div className="goal-setting"><label>每日学习提示</label><p>用于学习日历和进度提示，不会限制任何功能。</p><div className="goal-options">{[15, 20, 30, 45, 60].map((value) => <button autoFocus={value === progress.dailyGoal} className={progress.dailyGoal === value ? 'active' : ''} key={value} onClick={() => setProgress((old) => ({ ...old, dailyGoal: value }))}>{progress.dailyGoal === value && <Check size={14} />}{value} 分钟</button>)}</div></div>
           <div className="storage-note"><strong>账户与学习记录保存在哪里？</strong><p>账户、个人资料、学习日历和知识进度均保存在服务端数据库，并同步到你的账户。四位备用码仅由独立管理员在后台查看。</p></div>
-          <div className="settings-admin-row"><button className="soft-button" onClick={() => { setSettingsOpen(false); window.location.hash = 'admin' }}><ShieldCheck size={16} />管理员入口</button></div>
           <div className="reset-zone">{!resetConfirm ? <button className="danger-text-button" onClick={() => setResetConfirm(true)}><RotateCcw size={15} />重置全部学习记录</button> : <div className="reset-confirm"><p>确定清除所有学习进度吗？账户和个人资料会保留，此操作无法撤销。</p><div><button className="soft-button" onClick={() => setResetConfirm(false)}>取消</button><button className="danger-button" onClick={resetProgress}>确认重置</button></div></div>}</div>
         </section></div>}
         {logoutConfirm && <LogoutConfirmDialog busy={logoutBusy} onCancel={() => { if (!logoutBusy) setLogoutConfirm(false) }} onConfirm={() => { void logout() }} />}

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { BookOpenText, Bug, CheckCircle2, ChevronDown, ChevronRight, Code2, Folder, FolderOpen, Info, LoaderCircle, MessageSquareText, MousePointer2, Send, X } from 'lucide-react'
+import { BookOpenText, Bug, CheckCircle2, ChevronDown, ChevronRight, Code2, Folder, FolderOpen, HeartHandshake, Info, LoaderCircle, MessageSquareText, MousePointer2, Send, UsersRound, X } from 'lucide-react'
 import { submitFeedback, type FeedbackCategory } from '@/lib/auth'
 
-type RootFolder = 'feedback' | 'guide' | 'developer'
+type RootFolder = 'feedback' | 'guide' | 'developer' | 'treehole'
 
 const categories: { id: FeedbackCategory; label: string; description: string; icon: typeof Info }[] = [
   { id: 'info_error', label: '信息错误', description: '单词、语法、人物或资料内容有误', icon: Info },
@@ -111,7 +111,17 @@ export default function UserSupportWidget() {
             <button className={expanded === 'developer' ? 'support-folder-button active' : 'support-folder-button'} type="button" aria-expanded={expanded === 'developer'} onClick={() => toggleRoot('developer')}>
               {expanded === 'developer' ? <FolderOpen size={19} /> : <Folder size={19} />}<Code2 size={17} /><span><strong>开发者说</strong></span>{expanded === 'developer' ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
             </button>
-            {expanded === 'developer' && <div className="support-placeholder">暂未添加内容</div>}
+            {expanded === 'developer' && <div className="support-placeholder">hello我看到你了</div>}
+          </div>
+
+          <div className="support-root-folder">
+            <button className={expanded === 'treehole' ? 'support-folder-button active' : 'support-folder-button'} type="button" aria-expanded={expanded === 'treehole'} onClick={() => toggleRoot('treehole')}>
+              {expanded === 'treehole' ? <FolderOpen size={19} /> : <Folder size={19} />}<HeartHandshake size={17} /><span><strong>树洞</strong></span>{expanded === 'treehole' ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+            </button>
+            {expanded === 'treehole' && <div className="support-placeholder support-treehole-link">
+              <p>把想说的话留给管理员，进入后台「与用户」查看。</p>
+              <button className="soft-button" type="button" onClick={() => { window.location.hash = 'admin' }}><UsersRound size={16} />前往管理员区的「与用户」</button>
+            </div>}
           </div>
         </div>
         <footer className="support-panel-footer"><MessageSquareText size={14} /><span>反馈会绑定当前账户，仅用于改进学习体验。</span></footer>
