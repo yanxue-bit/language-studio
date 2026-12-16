@@ -1,0 +1,73 @@
+{
+  "verifiedAt": "2026-12-15T17:29:01.379Z",
+  "backendUrl": "https://bfszydxfpbu6w.kimi.site",
+  "checks": [
+    {
+      "name": "公开服务健康检查",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "本地预览来源 CORS 预检",
+      "passed": true,
+      "status": 204
+    },
+    {
+      "name": "匿名反馈提交被拒绝",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "匿名管理员读取被拒绝",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "一次性验收账户注册",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "普通用户越权读取被拒绝",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "name": "空白正文被拒绝",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "非法分类被拒绝",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "超长正文被拒绝",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "info_error 真实提交与服务端时间",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "usability 真实提交与服务端时间",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "bug 真实提交与服务端时间",
+      "passed": true,
+      "status": 201
+    }
+  ],
+  "createdAtValues": [
+    "2026-12-15T17:29:02.000Z",
+    "2026-12-15T17:29:03.000Z",
+    "2026-12-15T17:29:03.000Z"
+  ],
+  "credentialsIncluded": false,
+  "feedbackMessagesIncluded": false
+}

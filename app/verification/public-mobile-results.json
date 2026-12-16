@@ -1,0 +1,56 @@
+{
+  "base": "https://j3h72ay3valfk.ok.kimi.link",
+  "viewport": "375x812",
+  "checks": [
+    {
+      "ok": true,
+      "message": "公开登录页在 375px 手机视口无横向溢出"
+    },
+    {
+      "ok": true,
+      "message": "公开手机页面通过真实后端注册并显示韩语名"
+    },
+    {
+      "ok": true,
+      "message": "登录后的首页在手机视口无横向溢出"
+    },
+    {
+      "ok": true,
+      "message": "点击问候可进入手机日历页"
+    },
+    {
+      "ok": true,
+      "message": "手机导航可进入单词闪卡且无横向溢出"
+    },
+    {
+      "ok": true,
+      "message": "手机单词页显示帮助与反馈悬浮入口"
+    },
+    {
+      "ok": true,
+      "message": "手机反馈分类完整可见"
+    },
+    {
+      "ok": true,
+      "message": "退出登录前显示确认缓冲"
+    },
+    {
+      "ok": true,
+      "message": "取消退出后仍保留学习页面"
+    },
+    {
+      "ok": true,
+      "message": "确认退出后返回登录页"
+    },
+    {
+      "ok": true,
+      "message": "公开静态资源无 404 或加载失败"
+    },
+    {
+      "ok": true,
+      "message": "手机浏览器控制台无错误"
+    }
+  ],
+  "errors": [],
+  "assetFailures": []
+}

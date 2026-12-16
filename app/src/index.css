@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink-950: #20352a;
+  --ink-700: #405748;
+  --ink-500: #5f7063;
+  --paper-50: #fffdf6;
+  --paper-100: #f4eedf;
+  --paper-200: #d6d7c5;
+  --coral-500: #3f6f4f;
+  --coral-100: #e2e8d5;
+  --teal-600: #446c58;
+  --teal-100: #e3eadb;
+  --gold-600: #80682f;
+  --gold-100: #f1e7c8;
+  --red-600: #a24646;
+  --action-bg: #294c37;
+  --action-hover: #3f6549;
+  --action-text: #fffdf6;
+  --solid-panel: #20352a;
+  --solid-panel-text: #fffdf6;
+  --network-bg: radial-gradient(circle at 50% 45%, #faf6ea 0, #f4eedf 48%, #e8e1cf 100%);
+  --network-dot: rgba(63, 111, 79, .18);
+  --network-line: #78917b;
+  --network-orbit: rgba(63, 111, 79, .17);
+  --network-surface: #fffdf6;
+  --network-surface-hover: #e8efdf;
+  --network-center-bg: #294c37;
+  --network-center-border: #63816a;
+  --network-border: #a8b5a2;
+  --network-text: #20352a;
+  --network-center-text: #fffdf6;
+  --network-muted: #5f7063;
+  --network-center-muted: #d6e2d3;
+  --network-icon-bg: #dfe9d8;
+  --network-icon: #3f6f4f;
+  --network-accent: #527c5c;
+  --map-bg: #173c34;
+  --map-surface: #20493d;
+  --map-border: #496c5c;
+  --map-text: #eff5e9;
+  --map-muted: #b1c5b4;
+  --map-accent: #b8d9b9;
+  --map-icon-bg: #2d5747;
+  --background: var(--paper-100);
+  --foreground: var(--ink-950);
+  --card: var(--paper-50);
+  --card-foreground: var(--ink-950);
+  --border: var(--paper-200);
+  --primary: var(--action-bg);
+  --primary-foreground: var(--action-text);
+  --muted: var(--paper-200);
+  --muted-foreground: var(--ink-500);
+  --accent: var(--coral-100);
+  --accent-foreground: var(--ink-950);
+  --radius: 0.75rem;
+}
+
+:root[data-theme='dark'] {
+  --ink-950: #f5f5f4;
+  --ink-700: #d6d3d1;
+  --ink-500: #a8a29e;
+  --paper-50: #08090b;
+  --paper-100: #000000;
+  --paper-200: rgba(255, 255, 255, .42);
+  --coral-500: #db829d;
+  --coral-100: #35101e;
+  --teal-600: #91b6d8;
+  --teal-100: #112235;
+  --gold-600: #d4b880;
+  --gold-100: #302818;
+  --red-600: #ff9b9b;
+  --action-bg: #711d3c;
+  --action-hover: #922d52;
+  --action-text: #ffffff;
+  --solid-panel: #09090b;
+  --solid-panel-text: #f5f5f4;
+  --network-bg: radial-gradient(circle at 50% 45%, #111c29 0, #05080d 43%, #000000 82%);
+  --network-dot: rgba(145, 182, 216, .22);
+  --network-line: #4c6985;
+  --network-orbit: rgba(145, 182, 216, .2);
+  --network-surface: #08090b;
+  --network-surface-hover: #111927;
+  --network-center-bg: #250b15;
+  --network-center-border: #db829d;
+  --network-border: rgba(255, 255, 255, .68);
+  --network-text: #f5f5f4;
+  --network-center-text: #ffffff;
+  --network-muted: #b5bdc9;
+  --network-center-muted: #d6d3d1;
+  --network-icon-bg: #142438;
+  --network-icon: #a7c7e2;
+  --network-accent: #91b6d8;
+  --map-bg: #05080d;
+  --map-surface: #0b111a;
+  --map-border: rgba(255, 255, 255, .42);
+  --map-text: #f5f5f4;
+  --map-muted: #b5bdc9;
+  --map-accent: #a7c7e2;
+  --map-icon-bg: #142438;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--paper-100); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--paper-100);
+  color: var(--ink-950);
+  font-family: "Noto Sans KR", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea, select { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.58; }
+a { color: inherit; }
+::selection { color: var(--ink-950); background: var(--coral-100); }
+:focus-visible { outline: 3px solid var(--coral-500); outline-offset: 3px; }
+button, a, input, textarea, select, summary { -webkit-tap-highlight-color: transparent; }
+button, .word-card, .jamo-card, .quick-item { transition: background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out, transform 160ms ease-out; }
+button:active:not(:disabled) { transform: translateY(1px); }
+input::placeholder, textarea::placeholder { color: var(--ink-500); opacity: 0.85; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}

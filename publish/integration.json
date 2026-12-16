@@ -1,0 +1,23 @@
+{
+  "frontend": {
+    "kind": "static",
+    "websiteId": "1a27c5ac-ef62-8d70-8000-000059b846a2",
+    "name": "韩语自习室",
+    "canonicalUrl": "https://j3h72ay3valfk.ok.kimi.link",
+    "publishedVersionId": "1a27c5e3-aab2-8d68-8000-000042544a9f",
+    "visibility": "public",
+    "bundle": "hangeul-studio.zip"
+  },
+  "backend": {
+    "websiteId": "1a279c42-b0d2-8b92-8000-0000a85abc36",
+    "chatId": "1a279c22-9fc2-84db-8000-0994abcc295d",
+    "baseUrl": "https://bfszydxfpbu6w.kimi.site",
+    "publishedVersionId": "1a27abe7-8102-8e8f-8000-0000833dc0b3",
+    "visibility": "public"
+  },
+  "verification": {
+    "mobileViewport": "375x812",
+    "corsOrigin": "https://j3h72ay3valfk.ok.kimi.link",
+    "results": "../app/verification/public-mobile-results.json"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "base": "https://bfszydxfpbu6w.kimi.site",
+  "checkedAt": "2026-12-15T13:54:23.658Z",
+  "checks": [
+    {
+      "message": "线上健康检查与数据库正常",
+      "passed": true
+    },
+    {
+      "message": "实际业务响应允许 localhost:7100",
+      "passed": true
+    },
+    {
+      "message": "注册接口 OPTIONS 预检通过",
+      "passed": true
+    },
+    {
+      "message": "测试用户 A 注册成功",
+      "passed": true
+    },
+    {
+      "message": "注册响应不泄露备用码或密码哈希",
+      "passed": true
+    },
+    {
+      "message": "测试用户 B 可独立注册",
+      "passed": true
+    },
+    {
+      "message": "重复用户名返回 409",
+      "passed": true
+    },
+    {
+      "message": "错误密码返回 401",
+      "passed": true
+    },
+    {
+      "message": "无 token 不能读取学习进度",
+      "passed": true
+    },
+    {
+      "message": "普通用户 token 不能访问管理员总览",
+      "passed": true
+    },
+    {
+      "message": "用户 A 可更新自己的个人资料",
+      "passed": true
+    },
+    {
+      "message": "用户 A 可保存学习进度",
+      "passed": true
+    },
+    {
+      "message": "两个用户的学习进度互相隔离",
+      "passed": true
+    },
+    {
+      "message": "用户心跳上报成功",
+      "passed": true
+    },
+    {
+      "message": "学习活动上报成功",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "adminChainExecuted": false
+}

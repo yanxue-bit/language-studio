@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# local env / secrets
+.env
+.env.*
+!.env.example
+
+# unfinished imports
+app/imported/
+
+# verification screenshots (kept locally, not in repo)
+app/verification/*.png
+
+# publish bundle (reproducible from app/dist)
+publish/*.zip
+
+# misc
+*.log
+.DS_Store
